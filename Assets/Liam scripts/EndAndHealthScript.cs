@@ -69,9 +69,9 @@ public class EndAndHealthScript : MonoBehaviour
         }
     }
 
-    public void restartBattle()
+    public void restartBattle()//Not needed
     {//This might be the type of code to go from overworld to combat and vice versa
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        //SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     public void setMaxHero(string HP)

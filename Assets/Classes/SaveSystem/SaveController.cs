@@ -12,28 +12,26 @@ public class SaveController : MonoBehaviour
     private string DefaultPath => Path.Combine(saveFolder, "defaultSave.json");
     public bool HasSaveFile => File.Exists(SavePath);
 
-    private void Start()
+    [Header("New Game Defaults")]
+    [SerializeField] private string defaultScene = "OverworldProto";
+    [SerializeField] private int defaultHealth = 500;
+    [SerializeField] private Vector3 defaultPosition;
+
+    private void Start() //Creates default save file on start
     {
         Directory.CreateDirectory(saveFolder);
-        
-        playerObject = Player.Instance;
 
-        if (playerObject == null)
+        SaveData defaultData = new SaveData
         {
-            Debug.LogError("Player not found!");
-            return;
-        }
+            playerHealth = defaultHealth,
+            playerPosition = defaultPosition,
+            scene = defaultScene
+        };
 
-        // Create the default once, using the player's starting state.
-        if (!File.Exists(DefaultPath))
-        {
-            SaveData defaultData = CapturePlayerData();
+        string json = JsonUtility.ToJson(defaultData, true);
+        File.WriteAllText(DefaultPath, json);
 
-            string json = JsonUtility.ToJson(defaultData, true);
-            File.WriteAllText(DefaultPath, json);
-        }
-
-        LoadGame();
+        Debug.Log("Default save created at: " + DefaultPath);
     }
 
     private SaveData CapturePlayerData()
@@ -65,13 +63,26 @@ public class SaveController : MonoBehaviour
 
     public void LoadGame()
     {
-        if (!File.Exists(SavePath))
+        if (sceneChanger == null)
         {
-            Debug.Log("No save file found.");
+            sceneChanger = FindAnyObjectByType<SceneChangeScript>();
+        }
+
+        if (sceneChanger == null)
+        {
+            Debug.LogError("SaveController could not find SceneChangeScript.");
             return;
         }
 
         playerObject = Player.Instance;
+        if (!File.Exists(SavePath))
+        {
+            Debug.Log("No save file found.");
+            sceneChanger.ChangeSceneByName("OverWorldProto");
+            return;
+        }
+
+        //playerObject = Player.Instance;
 
         if (playerObject == null || sceneChanger == null)
         {
@@ -96,7 +107,7 @@ public class SaveController : MonoBehaviour
         Debug.Log("Loading saved position: " + data.playerPosition);
     }
 
-    public void ResetToDefault()
+    public void ResetToDefault() //Reset save file
     {
         // Overwrite the working save with the default.
         File.Copy(DefaultPath, SavePath, true);
