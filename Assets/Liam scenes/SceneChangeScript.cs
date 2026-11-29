@@ -19,11 +19,10 @@ public class SceneChangeScript : MonoBehaviour
         Debug.Log(persistentScene);
     }
 
-    
     private void Start()
     {
         ChangeSceneByName(startingScene);
-        persistentScene = gameObject.scene;
+        //persistentScene = gameObject.scene;
         Debug.Log("Start");
         Debug.Log(persistentScene);
     }
@@ -41,60 +40,97 @@ public class SceneChangeScript : MonoBehaviour
 
     private IEnumerator ChangeScene(string sceneName, Vector3? savedPosition)
     {
-        Scene previousScene = SceneManager.GetActiveScene();
-
-        // Check whether the scene is already loaded
-        Scene newScene = SceneManager.GetSceneByName(sceneName);
-
-        if (!newScene.IsValid() || !newScene.isLoaded)
+        if (isChangingScene)
         {
-            yield return SceneManager.LoadSceneAsync(
-                sceneName,
-                LoadSceneMode.Additive
-            );
-
-            newScene = SceneManager.GetSceneByName(sceneName);
-        }
-
-        if (!newScene.IsValid() || !newScene.isLoaded)
-        {
-            Debug.LogError("Could not load scene: " + sceneName);
             yield break;
         }
 
-        SceneManager.SetActiveScene(newScene);
+        isChangingScene = true;
 
+        try
+        {
+            Scene previousScene = SceneManager.GetActiveScene();
 
-        // Unload previous gameplay scene
-        if (previousScene.IsValid() &&
-            previousScene.isLoaded &&
-            previousScene != persistentScene &&
-            previousScene != newScene)
-        {
-            yield return SceneManager.UnloadSceneAsync(previousScene);
-        }
+            // Check whether the scene is already loaded
+            Scene newScene = SceneManager.GetSceneByName(sceneName);
 
-        // Loading a save: use the saved position
-        if (savedPosition.HasValue)
-        {
-            Player.Instance.transform.position = savedPosition.Value;
-        }
-        // Normal transition: use the scene's spawn point
-        else
-        {
-            foreach (GameObject root in newScene.GetRootGameObjects())
+            if (!newScene.IsValid() || !newScene.isLoaded)
             {
-                //PlayerSpawnPoint spawn = GameObject.FindWithTag("Player Spwan Point");
-                GameObject spawn = GameObject.FindWithTag("Player Spwan Point");
-                // root.FindWithTag("Player Spwan Point");
+                yield return SceneManager.LoadSceneAsync(
+                    sceneName,
+                    LoadSceneMode.Additive
+                );
 
-                if (spawn != null)
+                newScene = SceneManager.GetSceneByName(sceneName);
+            }
+
+            if (!newScene.IsValid() || !newScene.isLoaded)
+            {
+                Debug.LogError("Could not load scene: " + sceneName);
+                isChangingScene = false;
+                yield break;
+            }
+
+            SceneManager.SetActiveScene(newScene);
+
+            Debug.Log(
+                $"SceneChanger: {GetEntityId()}\n" +
+                $"Previous: {previousScene.name}\n" +
+                $"Persistent: {persistentScene.name}\n" +
+                $"New: {newScene.name}\n" +
+                $"Previous valid: {previousScene.IsValid()}\n" +
+                $"Previous loaded: {previousScene.isLoaded}"
+            );
+
+            // Unload previous gameplay scene
+            if (previousScene.IsValid() &&
+                previousScene.isLoaded &&
+                previousScene != persistentScene &&
+                previousScene != newScene)
+            {
+                Debug.Log("Unloading: " + previousScene.name);
+
+                yield return SceneManager.UnloadSceneAsync(previousScene);
+
+                Debug.Log("Finished unloading: " + previousScene.name);
+            }
+            else
+            {
+                Debug.LogWarning("Skipped unloading: " + previousScene.name);
+            }
+
+            // Loading a save: use the saved position
+            if (savedPosition.HasValue)
+            {
+                if (Player.Instance != null)
                 {
-                    Player.Instance.transform.position =
-                        spawn.transform.position;
-                    break;
+                    Player.Instance.transform.position = savedPosition.Value;
+                }
+                else
+                {
+                    Debug.LogWarning("Cannot restore position: Player.Instance is null.");
                 }
             }
+            // Normal transition: use the scene's spawn point
+            else
+            {
+                foreach (GameObject spawn in GameObject.FindGameObjectsWithTag("Player Spawn Point"))
+                {
+                    if (spawn.scene == newScene)
+                    {
+                        if (Player.Instance != null)
+                        {
+                            Player.Instance.transform.position = spawn.transform.position;
+                        }
+
+                        break;
+                    }
+                }
+            }
+        }
+        finally
+        {
+            isChangingScene = false;
         }
 
         //// Unload previous gameplay scene
