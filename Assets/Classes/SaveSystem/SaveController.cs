@@ -33,7 +33,7 @@ public class SaveController : MonoBehaviour
             File.WriteAllText(DefaultPath, json);
         }
 
-        LoadGame();
+        //LoadGame();
     }
 
     private SaveData CapturePlayerData()
@@ -65,13 +65,16 @@ public class SaveController : MonoBehaviour
 
     public void LoadGame()
     {
+
+        playerObject = Player.Instance;
         if (!File.Exists(SavePath))
         {
             Debug.Log("No save file found.");
+            sceneChanger.ChangeSceneByName("OverWorldProto");
             return;
         }
 
-        playerObject = Player.Instance;
+        //playerObject = Player.Instance;
 
         if (playerObject == null || sceneChanger == null)
         {

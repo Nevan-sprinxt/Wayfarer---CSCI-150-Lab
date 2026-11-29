@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 
 public class SceneChangeScript : MonoBehaviour
 {
-    [SerializeField] private string startingScene = "OverworldProto";
+    [SerializeField] private string startingScene = "TitleScreenProto";
 
     public bool isChangingScene;
 
@@ -15,14 +15,19 @@ public class SceneChangeScript : MonoBehaviour
     private void Awake()
     {
         persistentScene = gameObject.scene;
+        Debug.Log("Awake");
+        Debug.Log(persistentScene);
     }
 
-    /*
+    
     private void Start()
     {
         ChangeSceneByName(startingScene);
+        persistentScene = gameObject.scene;
+        Debug.Log("Start");
+        Debug.Log(persistentScene);
     }
-    */
+    
 
     public void ChangeSceneByName(string sceneName)
     {
@@ -59,6 +64,16 @@ public class SceneChangeScript : MonoBehaviour
 
         SceneManager.SetActiveScene(newScene);
 
+
+        // Unload previous gameplay scene
+        if (previousScene.IsValid() &&
+            previousScene.isLoaded &&
+            previousScene != persistentScene &&
+            previousScene != newScene)
+        {
+            yield return SceneManager.UnloadSceneAsync(previousScene);
+        }
+
         // Loading a save: use the saved position
         if (savedPosition.HasValue)
         {
@@ -69,8 +84,9 @@ public class SceneChangeScript : MonoBehaviour
         {
             foreach (GameObject root in newScene.GetRootGameObjects())
             {
-                PlayerSpawnPoint spawn =
-                    root.GetComponentInChildren<PlayerSpawnPoint>();
+                //PlayerSpawnPoint spawn = GameObject.FindWithTag("Player Spwan Point");
+                GameObject spawn = GameObject.FindWithTag("Player Spwan Point");
+                // root.FindWithTag("Player Spwan Point");
 
                 if (spawn != null)
                 {
@@ -81,13 +97,13 @@ public class SceneChangeScript : MonoBehaviour
             }
         }
 
-        // Unload previous gameplay scene
-        if (previousScene.IsValid() &&
-            previousScene.isLoaded &&
-            previousScene != persistentScene &&
-            previousScene != newScene)
-        {
-            yield return SceneManager.UnloadSceneAsync(previousScene);
-        }
+        //// Unload previous gameplay scene
+        //if (previousScene.IsValid() &&
+        //    previousScene.isLoaded &&
+        //    previousScene != persistentScene &&
+        //    previousScene != newScene)
+        //{
+        //    yield return SceneManager.UnloadSceneAsync(previousScene);
+        //}
     }
 }
