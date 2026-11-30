@@ -48,6 +48,54 @@ public class BattleMenuManager : MonoBehaviour
     private bool isPlayerDefending = false;
     private bool isEnemyDefending = false;
 
+    private Player smackThePlayer()
+    {
+        // If already assigned, return it immediately
+        if (player != null) return player;
+
+        // Try searching the scene
+        player = FindAnyObjectByType<Player>();
+
+        // If still null, try the singleton fallback
+        if (player == null)
+        {
+            player = Player.Instance;
+        }
+
+        // Final safety log if everything failed
+        if (player == null)
+        {
+            Debug.LogError("BattleMenuManager: 'player' reference is still NULL! Smack em the hell awake.");
+        }
+
+        return player;
+    }
+
+    void Awake()
+    {
+        Debug.Log("BattleMenuManager: Awake() executed.");
+
+        // Automatically find the player in the new scene if unassigned
+        if (player == null)
+        {
+            player = FindAnyObjectByType<Player>(); //Player.Instance;
+            if (player == null)
+            {
+                Debug.LogError("BattleMenuManager: 'player' could not be found in the scene!");
+            }
+        }
+
+        // Automatically find the active enemy in the new scene if unassigned
+        /*if (activeEnemy == null)
+        {
+            activeEnemy = FindAnyObjectByType<Enemy>();
+            if (activeEnemy == null)
+            {
+                Debug.LogWarning("BattleMenuManager: 'activeEnemy' could not be found automatically. Ensure an Enemy is present.");
+            }
+        }*/
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -136,20 +184,26 @@ public class BattleMenuManager : MonoBehaviour
         Debug.Log("BattleMenuManager: OnAttackSelected() called.");
         if (state != CombatState.PLAYERTURN) return;
 
-        if (player == null) // Safety check for null reference
-        {
-            Debug.LogError("BattleMenuManager: 'player' reference is NULL! Assign it in the Inspector.");
-            return;
-        }
+        smackThePlayer();
+
         if (activeEnemy == null)
         {
-            Debug.LogError("BattleMenuManager: 'activeEnemy' reference is NULL! Assign an Enemy in the Inspector or runtime setup.");
-            return;
+            activeEnemy = FindAnyObjectByType<Enemy>();
+            Debug.LogError("BattleMenuManager: 'activeEnemy' was set!");
+            if (activeEnemy == null)
+            {
+                Debug.LogError("BattleMenuManager: 'activeEnemy' reference is NULL!");
+                return;
+            }
+            //Debug.LogError("BattleMenuManager: 'activeEnemy' reference is NULL! Assign an Enemy in the Inspector or runtime setup.");
+            //return;
         }
 
         // 1. Fetch stats for the calculation
         int initiatorAtk = player.getAttack();
+        Debug.LogError("BattleMenuManager: 'player' attack got!");
         int targetDef = activeEnemy.getDefense();
+        Debug.LogError("BattleMenuManager: 'activeEnemy' defense got!");
 
         // Apply enemy defense multiplier if they are defending (1.50x)
         if (isEnemyDefending)
@@ -177,7 +231,16 @@ public class BattleMenuManager : MonoBehaviour
         // 3. Apply the damage using Entity's takeDamage() method
         activeEnemy.takeDamage(finalDamage);
 
-        endAndHealthScript.UpdateUI();
+        //endAndHealthScript.UpdateUI();
+
+        if (endAndHealthScript != null)
+        {
+            endAndHealthScript.UpdateUI();
+        }
+        else
+        {
+            Debug.LogWarning("BattleMenuManager: 'endAndHealthScript' is unassigned!");
+        }
 
         // 4. Log results and update combat UI text
         //UpdateCombatLog($"Player attacked enemy for {finalDamage} damage! Enemy HP: {activeEnemy.getCurrentHealth()}");
@@ -208,6 +271,7 @@ public class BattleMenuManager : MonoBehaviour
         }
         // Should also proceed to combat turn resolution
         StartCoroutine(ProcessEnemyTurnAfterAction());
+        Debug.LogError("BattleMenuManager: 'Enemy Turn' start!");
     }
 
     private int dmgCalc(int initiatorAtk, int targetDef)
@@ -228,6 +292,8 @@ public class BattleMenuManager : MonoBehaviour
         Debug.Log("BattleMenuManager: OnDefendSelected() called.");
         if (state != CombatState.PLAYERTURN) return;
 
+        smackThePlayer();
+
         if (player != null)
         {
             // Store original defense if not already defending, then apply multiplier
@@ -241,7 +307,8 @@ public class BattleMenuManager : MonoBehaviour
         }
         else
         {
-            UpdateCombatLog("Player braced and chose Defend!");
+            Debug.LogError("BattleMenuManager: 'player' reference is still NULL during Defend!");
+            UpdateCombatLog("Player braced and chose Defend! Defense not boosted.");
         }
         // Add defense state logic 
         // Should proceed to combat turn resolution
@@ -253,6 +320,8 @@ public class BattleMenuManager : MonoBehaviour
     {
         Debug.Log($"BattleMenuManager: OnAbilitySelected() called with index {abilityIndex}.");
         if (state != CombatState.PLAYERTURN) return;
+
+        smackThePlayer();
 
         if (abilityIndex >= 0 && abilityIndex < abilityNames.Length)
         {
@@ -270,6 +339,8 @@ public class BattleMenuManager : MonoBehaviour
     {
         Debug.Log("BattleMenuManager: OnFleeButtonClicked() called.");
         if (state != CombatState.PLAYERTURN) return;
+
+        smackThePlayer();
 
         if (activeEnemy != null && activeEnemy.getIsBoss())
         {
@@ -298,6 +369,7 @@ public class BattleMenuManager : MonoBehaviour
 
     private void PopulateInventoryUI()
     {
+        smackThePlayer();
         Debug.Log("BattleMenuManager: PopulateInventoryUI() called.");
         if (itemButtonContainer == null || itemButtonPrefab == null)
         {
@@ -331,6 +403,7 @@ public class BattleMenuManager : MonoBehaviour
 
     private void UseItem(string itemName)
     {
+        smackThePlayer();
         Debug.Log($"BattleMenuManager: UseItem() called for item: {itemName}");
         if (state != CombatState.PLAYERTURN) return;
 
@@ -368,6 +441,7 @@ public class BattleMenuManager : MonoBehaviour
         // Apply player's defense multiplier if they chose Defend (1.50x)
         if (isPlayerDefending)
         {
+            smackThePlayer();
             playerDef = Mathf.RoundToInt(playerDef * (float)defenseMultiplier);
             UpdateCombatLog("Player's defense brace mitigates incoming pressure!");
         }
