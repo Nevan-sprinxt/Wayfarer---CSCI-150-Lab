@@ -58,5 +58,6 @@ public class PauseInfoScript : MonoBehaviour
         playerMaxHPText.text = wayfarer.getMaxHealth().ToString();
         playerHPText.text = wayfarer.getCurrentHealth().ToString();
         currentWeaponText.text = wayfarer.GetEquippedWeapon().getWeaponName();
+        playerOndText.text = wayfarer.GetCurrentOnd().ToString();
     }
 }
