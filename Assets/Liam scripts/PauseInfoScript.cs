@@ -11,6 +11,7 @@ public class PauseInfoScript : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        wayfarer = FindAnyObjectByType<Player>();//Player.Instance;
         playerMaxHPText.text = wayfarer.getMaxHealth().ToString();
         playerHPText.text = wayfarer.getCurrentHealth().ToString();
         currentWeaponText.text = wayfarer.GetEquippedWeapon().getWeaponName();
@@ -24,6 +25,7 @@ public class PauseInfoScript : MonoBehaviour
 
     public void refresh()//Lets us call this function to update when needed instead of constantly checking for updates
     {
+        wayfarer = Player.Instance;
         playerMaxHPText.text = wayfarer.getMaxHealth().ToString();
         playerHPText.text = wayfarer.getCurrentHealth().ToString();
         currentWeaponText.text = wayfarer.GetEquippedWeapon().getWeaponName();
