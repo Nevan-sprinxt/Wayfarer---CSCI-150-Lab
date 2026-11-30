@@ -8,6 +8,7 @@ public class PauseScreenScript : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        player = Player.Instance.GetComponent<HeroMoveScript>();
         pauseScreen.SetActive(false);
         player.setPaused(false);
     }
