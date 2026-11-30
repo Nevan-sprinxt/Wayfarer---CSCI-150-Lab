@@ -61,7 +61,7 @@ public class EndAndHealthScript : MonoBehaviour
         if (wayfarer != null)
         {
             playerHPText.text = wayfarer.getCurrentHealth().ToString();
-            pauseInfoScript.refresh();//Update the pause menu
+            pauseInfoScript.refresh();//Update the pause menu\]\]\]
 
         }
         if (slime != null)

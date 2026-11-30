@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 478691caf72ced4458efb8705ac93d64, type: 3}
+  m_Name: Vapnminni Thrust 1
+  m_EditorClassIdentifier: Assembly-CSharp::UltimateAbility
+  abilityName: Vapnminni Thrust
+  slot: 3
+  abilityDescription: The memories of the Iron Sword stokes the flames of chivalry and greatly increases the proficiency of the user, channeling Aura into a focal point as the target of the thrust.
+  abilityIcon: {fileID: 0}
+  energyCost: 70
+  baseCooldown: 5
+  basePower: 180
+  baseResonancePower: 180
+  memoryScalingMultiplier: 2
+  resonanceManifestationText: 

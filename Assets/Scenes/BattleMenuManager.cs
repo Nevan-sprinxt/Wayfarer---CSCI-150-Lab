@@ -23,8 +23,10 @@ public class BattleMenuManager : MonoBehaviour
     [SerializeField] private GameObject actionsSubmenu;        // Attack, Defend
     [SerializeField] private GameObject itemsSubmenu;          // Inventory List Panel
 
-    [Header("Combat Data")]
-    [SerializeField] private string[] abilityNames = { "Ability1", "Ability2", "Ability3", "Ability4" };
+    /*[Header("Combat Data")]
+    [SerializeField] private string[] abilityNames = { "Ability1", "Ability2", "Ability3", "Ability4" };*/
+    [Header("Ability Submenu UI")]
+    [SerializeField] private AbilitySlotUI[] slotUIs = new AbilitySlotUI[4]; // 4 role slots (Attack, Defense, Utility, Ultimate)
 
     [Header("Combat Log")]
     [SerializeField] private TextMeshProUGUI combatLogText;    // Text UI for log messages
@@ -114,10 +116,24 @@ public class BattleMenuManager : MonoBehaviour
         PlayerTurn();
     }
 
-    void PlayerTurn()
+    public void PlayerTurn()
     {
-        Debug.Log("BattleMenuManager: PlayerTurn() reached. Current state: PLAYERTURN.");
+        state = CombatState.PLAYERTURN;
+        Debug.Log("BattleMenuManager: PlayerTurn() started.");
+
+        // Trigger Ond regeneration at the very beginning of the player's turn
+        if (player != null)
+        {
+            player.RegenerateOnd();
+        }
+
         OpenCombatMenu();
+
+        // Update any UI health/energy bars if necessary
+        if (endAndHealthScript != null)
+        {
+            endAndHealthScript.UpdateUI();
+        }
     }
 
     private void OpenSettingsMenu()
@@ -152,6 +168,24 @@ public class BattleMenuManager : MonoBehaviour
         }
         CloseAllSubmenus(); 
         if (abilitiesSubmenu != null) abilitiesSubmenu.SetActive(true);
+        // Dynamically refresh the ability buttons/labels based on current weapon/unarmed loadout
+        RefreshAbilityMenu();
+    }
+
+    public void RefreshAbilityMenu()
+    {
+        if (player == null) return;
+
+        Ability[] currentLoadout = player.GetCurrentAbilityLoadout();
+
+        for (int i = 0; i < slotUIs.Length; i++)
+        {
+            if (slotUIs[i] != null)
+            {
+                Ability activeAbility = (i < currentLoadout.Length) ? currentLoadout[i] : null;
+                slotUIs[i].SetupSlot(activeAbility);
+            }
+        }
     }
 
     public void OpenActionsSubmenu()
@@ -323,16 +357,53 @@ public class BattleMenuManager : MonoBehaviour
 
         smackThePlayer();
 
-        if (abilityIndex >= 0 && abilityIndex < abilityNames.Length)
+        if (activeEnemy == null)
         {
-            string chosenAbility = abilityNames[abilityIndex];
-            Debug.Log($"Player selected: {chosenAbility}");
-
-            // Update your combat log
-            UpdateCombatLog($"Player used {chosenAbility}!");
-            // Return to main menu or proceed to combat turn resolution should Player skip Actions
-            OpenCombatMenu();
+            activeEnemy = FindAnyObjectByType<Enemy>();
+            if (activeEnemy == null)
+            {
+                Debug.LogError("BattleMenuManager: 'activeEnemy' reference is NULL during ability selection!");
+                return;
+            }
         }
+
+        // 1. Attempt to cast the ability through the player's economy system (checks and deducts Ond)
+        bool castSuccess = player.TryCastAbility(abilityIndex, activeEnemy);
+
+        if (!castSuccess)
+        {
+            // If casting failed (e.g. not enough Ond), return without doing anything
+            return;
+        }
+
+        // 2. Fetch the casted ability for combat log messaging
+        Ability castedAbility = player.GetActiveAbility(abilityIndex);
+        string abilityTitle = castedAbility != null ? castedAbility.abilityName : $"Ability {abilityIndex + 1}";
+
+        UpdateCombatLog($"Player unleashed {abilityTitle}!");
+
+        // 3. Update UI displays (Health / Ond)
+        if (endAndHealthScript != null)
+        {
+            endAndHealthScript.UpdateUI();
+        }
+
+        // 4. Check if the ability defeated the enemy
+        if (activeEnemy.getCurrentHealth() <= 0)
+        {
+            state = CombatState.WON;
+            UpdateCombatLog("You have defeated the enemy with your ability!");
+            if (endAndHealthScript != null)
+            {
+                endAndHealthScript.battleWon();
+            }
+            CloseAllSubmenus();
+            return;
+        }
+
+        // 5. Return to the main combat menu instead of ending the turn!
+        // This lets the player choose another action, attack, or cast another spell if they have the Ond.
+        OpenCombatMenu();
     }
 
     public void OnFleeButtonClicked()
@@ -426,43 +497,68 @@ public class BattleMenuManager : MonoBehaviour
         CloseAllSubmenus();
         state = CombatState.ENEMYTURN;
 
-        yield return new WaitForSeconds(1.5f);
+        isEnemyDefending = false;
+
+        yield return new WaitForSeconds(1.15f);
+
+        string[] patterns = { "Aggressive", "Defensive" };
+        string enemyPattern = patterns[UnityEngine.Random.Range(0, patterns.Length)];
 
         //TODO: Calculate damage using player.getDefense(), checking if defending, which then factors in the multiplier
         // 1. Enemy "Free Action" / Pattern Phase
-        string enemyPattern = activeEnemy.getAttackPattern();
+        //string enemyPattern = activeEnemy.getAttackPattern();
         UpdateCombatLog($"Enemy adopts a '{enemyPattern}' stance, preparing its move...");
-        yield return new WaitForSeconds(1.5f);
+        yield return new WaitForSeconds(1.15f);
 
-        // 2. Enemy Attack Execution using your dmgCalc framework
-        int enemyAtk = activeEnemy.getAttack();
-        int playerDef = player.getDefense();
-
-        // Apply player's defense multiplier if they chose Defend (1.50x)
-        if (isPlayerDefending)
+        // 2. Handle behavior based on the chosen pattern
+        if (enemyPattern == "Defensive")
         {
-            smackThePlayer();
-            playerDef = Mathf.RoundToInt(playerDef * (float)defenseMultiplier);
-            UpdateCombatLog("Player's defense brace mitigates incoming pressure!");
+            // Enemy takes a defensive stance, boosting its defense/bracing for the next round
+            isEnemyDefending = true;
+            UpdateCombatLog("The enemy is bracing for an attack, reducing incoming damage!");
         }
-
-        // Roll for enemy critical hit
-        bool rollCrit = UnityEngine.Random.value <= activeEnemy.getCritRate();
-        int finalDamage = 0;
-
-        if (rollCrit)
-        {
-            UpdateCombatLog("The enemy lands a critical strike!");
-            finalDamage = critDmgCalc(enemyAtk, playerDef, activeEnemy.getCritDamage());
-    }
         else
         {
-            finalDamage = dmgCalc(enemyAtk, playerDef);
-    }
+            // Aggressive Pattern: Standard Attack Execution
+            int enemyAtk = activeEnemy.getAttack();
+            int playerDef = player.getDefense();
 
-        // 3. Apply damage to player via Entity.takeDamage()
-        player.takeDamage(finalDamage);
-    UpdateCombatLog($"Enemy hits player for {finalDamage} damage! Player HP: {player.getCurrentHealth()}");
+            // Apply player's defense multiplier if they chose Defend (1.50x)
+            if (isPlayerDefending)
+            {
+                smackThePlayer();
+                playerDef = Mathf.RoundToInt(playerDef * (float)defenseMultiplier);
+                UpdateCombatLog("The player bolsters his defense!");
+            }
+
+            // Roll for enemy critical hit
+            bool rollCrit = UnityEngine.Random.value <= activeEnemy.getCritRate();
+            int finalDamage = 0;
+
+            if (rollCrit)
+            {
+                UpdateCombatLog("The enemy lands a critical strike!");
+                finalDamage = critDmgCalc(enemyAtk, playerDef, activeEnemy.getCritDamage());
+            }
+            else
+            {
+                finalDamage = dmgCalc(enemyAtk, playerDef);
+            }
+
+            // Apply damage to player via Entity.takeDamage()
+            int healthBefore = player.getCurrentHealth();
+            player.takeDamage(finalDamage);
+            int healthAfter = player.getCurrentHealth();
+            int actualDamageToHealth = healthBefore - healthAfter;
+            if (actualDamageToHealth > 0)
+            {
+                UpdateCombatLog($"Enemy hits player for {finalDamage} damage! Player HP: {healthAfter}");
+            }
+            else
+            {
+                UpdateCombatLog($"Enemy attack of {finalDamage} damage was completely absorbed by the shield! Player HP: {healthAfter}");
+            }
+        }
 
         // Reset player defense buff for the next round
         isPlayerDefending = false;
