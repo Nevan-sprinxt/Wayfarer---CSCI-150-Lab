@@ -23,6 +23,7 @@ public class PauseInfoScript : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        //wayfarer = FindAnyObjectByType<Player>();//Player.Instance;
         wayfarer = Player.Instance;
         playerMaxHPText.text = wayfarer.getMaxHealth().ToString();
         playerHPText.text = wayfarer.getCurrentHealth().ToString();

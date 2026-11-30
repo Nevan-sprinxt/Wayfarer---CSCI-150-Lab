@@ -23,6 +23,8 @@ public class EndAndHealthScript : MonoBehaviour
 
     void Start()
     {
+        //wayfarer = FindAnyObjectByType<Player>(); //Player.Instance;
+
         wayfarer = Player.Instance;
         gameOverScreen.SetActive(false);
         battleWonScreen.SetActive(false);
