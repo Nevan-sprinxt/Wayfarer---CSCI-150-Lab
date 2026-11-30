@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79724182482f36d4b96bcab37f14a1be, type: 3}
+  m_Name: Slash 1
+  m_EditorClassIdentifier: Assembly-CSharp::DamageAbility
+  abilityName: Slash
+  slot: 0
+  abilityDescription: Quickly strike the enemy with a downward swing of your Iron Sword.
+  abilityIcon: {fileID: 0}
+  energyCost: 10
+  baseCooldown: 1
+  basePower: 50
+  baseAbilityPower: 50
+  scalingMultiplier: 1.5
