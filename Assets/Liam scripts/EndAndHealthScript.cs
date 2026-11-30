@@ -23,6 +23,7 @@ public class EndAndHealthScript : MonoBehaviour
 
     void Start()
     {
+        wayfarer = Player.Instance;
         gameOverScreen.SetActive(false);
         battleWonScreen.SetActive(false);
         setMaxHero(wayfarer.getMaxHealth().ToString());

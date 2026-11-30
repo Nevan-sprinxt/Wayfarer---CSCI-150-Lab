@@ -52,6 +52,7 @@ public class BattleMenuManager : MonoBehaviour
     void Start()
     {
         Debug.Log("BattleMenuManager: Start() executed.");
+        player = Player.Instance;
         state = CombatState.START;
         StartCoroutine(SetupBattle());
     }
