@@ -7,6 +7,8 @@ public class PauseInfoScript : MonoBehaviour
     public Player wayfarer;
     public Text playerHPText;
     public Text playerMaxHPText;
+    public Text playerOndText;
+    public Text playerMaxOndText;
     public Text currentWeaponText;
 
     //Physical stats
@@ -27,6 +29,8 @@ public class PauseInfoScript : MonoBehaviour
         wayfarer = Player.Instance;
         playerMaxHPText.text = wayfarer.getMaxHealth().ToString();
         playerHPText.text = wayfarer.getCurrentHealth().ToString();
+        //playerMaxOndText.text = wayfarer.getMaxOnd().ToString();
+        //playerOndText.text = wayfarer.getCurrentOnd().ToString();
         currentWeaponText.text = wayfarer.GetEquippedWeapon().getWeaponName();
 
          //Physical stats
