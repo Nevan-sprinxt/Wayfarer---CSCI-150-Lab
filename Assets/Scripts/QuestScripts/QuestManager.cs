@@ -37,4 +37,42 @@ public class QuestManager : MonoBehaviour
         }
     }
 
+    public void AddQuest(QuestData questData)
+    {
+        //Data validation
+        if (questData == null)
+        return;
+
+        string questID = questData.questID.ToString();
+
+        // Prevent adding the same quest twice.
+        if (activeQuest.Exists(q => q.questID == questID))
+            return;
+
+
+        //Make a new instance of QuestProgress and copy the data from the QuestData ScriptableObject passed in;
+        QuestProgress newQuest = new QuestProgress
+        {
+            questData = questData,
+            questID = questData.questID.ToString(),
+            isReadyToTurnIn = false,
+            isCompleted = false,
+            objectives = new List<ObjectiveProgress>()
+        };
+
+        //Add quest objectives to the new QuestProgress instance
+        foreach (QuestObjective objective in questData.objectives)
+        {
+            newQuest.objectives.Add(new ObjectiveProgress
+            {
+                objectiveID = objective.objectiveID,
+                currentAmount = 0
+            });
+        }
+
+        activeQuest.Add(newQuest);
+
+
+
+    }
 }
