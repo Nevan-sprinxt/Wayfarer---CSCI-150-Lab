@@ -27,6 +27,7 @@ public class QuestManager : MonoBehaviour
             objective.setObjCompleted();
         }
 
+        quest.isReadyToTurnIn = quest.objectives.TrueForAll(o => o.getObjCompleted());
     }
 
     public void UpdateAllQuest(string objectiveID, int amount)
@@ -45,9 +46,34 @@ public class QuestManager : MonoBehaviour
 
         string questID = questData.questID.ToString();
 
+        QuestProgress existingQuest = activeQuest.Find(q => q.questID == questID);
         // Prevent adding the same quest twice.
-        if (activeQuest.Exists(q => q.questID == questID))
+        if (existingQuest != null)
+        {
+            //If the quest is not completed or not repeatable, dont let progress be restarted
+            if (!existingQuest.isCompleted || !questData.isRepeatable)
+                return;
+
+            //If the quest is repeatable and already completed, reset the progress
+            existingQuest.isCompleted = false;
+            existingQuest.isReadyToTurnIn = false;
+
+
+            //Clear the objectives to be readded with reset progress
+            existingQuest.objectives.Clear();
+
+            //For each objective in the quest data
+            foreach (QuestObjective obj in questData.objectives)
+            {
+                //Add a new ObjectiveProgress to the existing quest's objectives list with reset progress
+                existingQuest.objectives.Add(new ObjectiveProgress{
+                    objectiveID = obj.objectiveID,
+                    currentAmount = 0
+                });
+            }
+
             return;
+        }
 
 
         //Make a new instance of QuestProgress and copy the data from the QuestData ScriptableObject passed in;

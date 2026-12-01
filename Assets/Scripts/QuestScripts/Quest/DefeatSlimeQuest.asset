@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: DefeatSlimeQuest
   m_EditorClassIdentifier: Assembly-CSharp::QuestData
   questID: 100
-  questTitle: Defeat Slime
+  questTitle: Slime Destroyer
   questDescription: i dont know
-  isRepeatable: 0
+  isRepeatable: 1
   objectives:
   - objectiveID: 100
     description: Defeat a Slime
