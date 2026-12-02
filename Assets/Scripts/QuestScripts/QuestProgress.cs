@@ -8,6 +8,7 @@ public class QuestProgress
     public string questID;
     public bool isReadyToTurnIn;
     public bool isCompleted;
+    public int timesCompleted; //Tracks how many times the quest has been completed, useful for repeatable quests, and is updated by the QuestGiver when the quest is turned in
     public List<ObjectiveProgress> objectives = new();
 }
 

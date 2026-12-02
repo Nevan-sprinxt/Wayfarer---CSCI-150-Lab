@@ -180,6 +180,25 @@ public class Player : Entity
 
     public float GetCurrentOnd() => currentOnd;
 
+    public float GetMaxOnd() => (float)GetOnd();
+
+    public void SetCurrentOnd(float value)
+    {
+        currentOnd = Mathf.Clamp(value, 0f, (float)GetOnd());
+    }
+    public void RestoreMaxOnd()
+    {
+        currentOnd = (float)GetMaxOnd();
+    }
+
+    public void ModifyCurrentOnd(float amount)
+    {
+        currentOnd = Mathf.Max(0f, maxOnd + amount);
+        currentOnd = Mathf.Clamp(currentOnd, 0f, maxOnd);
+    }
+
+
+
     public void ModifyOnd(float amount)
     {
         currentOnd = Mathf.Clamp(currentOnd + amount, 0f, (float)GetOnd());

@@ -6,7 +6,7 @@ public class EndAndHealthScript : MonoBehaviour
 {
 
    public Player wayfarer;
-   public Slime slime;
+   public Slime slime; //Later can change this to enemy class to make it more general, but for now we will just use the slime as a placeholder
 
 
     public Text playerHPText;
@@ -20,11 +20,14 @@ public class EndAndHealthScript : MonoBehaviour
 
     [SerializeField]
     private PauseInfoScript pauseInfoScript;//We will update the pause menu when we update the UI
+    
+    public QuestManager questManager; // Reference to the QuestManager
 
     void Start()
     {
         //wayfarer = FindAnyObjectByType<Player>(); //Player.Instance;
 
+        QuestManager questManager = FindAnyObjectByType<QuestManager>();
         wayfarer = Player.Instance;
         gameOverScreen.SetActive(false);
         battleWonScreen.SetActive(false);
@@ -95,5 +98,8 @@ public class EndAndHealthScript : MonoBehaviour
     public void battleWon()
     {
         battleWonScreen.SetActive(true);
+        //Later make this more dynamic and also move it to update after enemy death not just when the battle is won, but for now this is fine
+        questManager.UpdateAllQuest("DefSlime", 1); // Update the quest progress for defeating the slime
     }
+
 }
