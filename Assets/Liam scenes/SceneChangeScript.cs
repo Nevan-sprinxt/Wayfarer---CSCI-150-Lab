@@ -12,6 +12,8 @@ public class SceneChangeScript : MonoBehaviour
 
     private Scene persistentScene;
 
+    public string lastScene;//For banishing enemies
+
     private void Awake()
     {
         persistentScene = gameObject.scene;
@@ -30,11 +32,13 @@ public class SceneChangeScript : MonoBehaviour
 
     public void ChangeSceneByName(string sceneName)
     {
+        lastScene = SceneManager.GetActiveScene().name;
         StartCoroutine(ChangeScene(sceneName, null));
     }
 
-        public void LoadSavedScene(string sceneName, Vector3 savedPosition)
+    public void LoadSavedScene(string sceneName, Vector3 savedPosition)
     {
+        lastScene = SceneManager.GetActiveScene().name;
         StartCoroutine(ChangeScene(sceneName, savedPosition));
     }
 
@@ -50,6 +54,7 @@ public class SceneChangeScript : MonoBehaviour
         try
         {
             Scene previousScene = SceneManager.GetActiveScene();
+            lastScene = SceneManager.GetActiveScene().name;
 
             // Check whether the scene is already loaded
             Scene newScene = SceneManager.GetSceneByName(sceneName);
