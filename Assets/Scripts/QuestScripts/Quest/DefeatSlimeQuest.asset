@@ -17,6 +17,6 @@ MonoBehaviour:
   questDescription: i dont know
   isRepeatable: 1
   objectives:
-  - objectiveID: 100
+  - objectiveID: DefSlime
     description: Defeat a Slime
     requiredAmount: 1
