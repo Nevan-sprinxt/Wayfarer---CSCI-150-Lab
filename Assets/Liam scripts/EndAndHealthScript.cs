@@ -18,6 +18,7 @@ public class EndAndHealthScript : MonoBehaviour
     public GameObject gameOverScreen;
     public GameObject battleWonScreen;
 
+
     [SerializeField]
     private PauseInfoScript pauseInfoScript;//We will update the pause menu when we update the UI
     
@@ -27,7 +28,7 @@ public class EndAndHealthScript : MonoBehaviour
     {
         //wayfarer = FindAnyObjectByType<Player>(); //Player.Instance;
 
-        QuestManager questManager = FindAnyObjectByType<QuestManager>();
+        questManager = FindAnyObjectByType<QuestManager>();
         wayfarer = Player.Instance;
         gameOverScreen.SetActive(false);
         battleWonScreen.SetActive(false);
@@ -100,6 +101,7 @@ public class EndAndHealthScript : MonoBehaviour
         battleWonScreen.SetActive(true);
         //Later make this more dynamic and also move it to update after enemy death not just when the battle is won, but for now this is fine
         questManager.UpdateAllQuest("DefSlime", 1); // Update the quest progress for defeating the slime
+        Debug.Log("Battle won and objective should get updated");
     }
 
 }
