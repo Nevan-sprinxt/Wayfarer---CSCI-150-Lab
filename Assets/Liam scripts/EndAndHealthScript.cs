@@ -33,9 +33,9 @@ public class EndAndHealthScript : MonoBehaviour
         wayfarer = Player.Instance;
         gameOverScreen.SetActive(false);
         battleWonScreen.SetActive(false);
-        setMaxHero(wayfarer.getMaxHealth().ToString());
+        setMaxHero(wayfarer.getMaxHealth().ToString(), wayfarer.GetMaxOnd().ToString());
         playerHPText.text = wayfarer.getCurrentHealth().ToString();
-        playerOndText.text = wayfarer.getCurrentOnd().ToString();
+        playerOndText.text = wayfarer.GetCurrentOnd().ToString();
         setMaxEnemy(slime.getMaxHealth().ToString());
         enemyHPText.text = slime.getCurrentHealth().ToString();
         Debug.Log(playerHPText);
