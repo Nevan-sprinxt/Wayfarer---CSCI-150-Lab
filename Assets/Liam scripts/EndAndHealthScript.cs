@@ -6,7 +6,7 @@ public class EndAndHealthScript : MonoBehaviour
 {
 
    public Player wayfarer;
-   public Slime slime; //Later can change this to enemy class to make it more general, but for now we will just use the slime as a placeholder
+   public Slime slime;
 
 
     public Text playerHPText;
@@ -23,7 +23,6 @@ public class EndAndHealthScript : MonoBehaviour
 
     [SerializeField]
     private PauseInfoScript pauseInfoScript;//We will update the pause menu when we update the UI
-    
     public QuestManager questManager; // Reference to the QuestManager
 
     void Start()
@@ -107,5 +106,4 @@ public class EndAndHealthScript : MonoBehaviour
         questManager.UpdateAllQuest("DefSlime", 1); // Update the quest progress for defeating the slime
         Debug.Log("Battle won and objective should get updated");
     }
-
 }
