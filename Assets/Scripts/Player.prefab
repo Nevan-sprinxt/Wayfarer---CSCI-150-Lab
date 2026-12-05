@@ -56,4 +56,15 @@ MonoBehaviour:
   critRate: 0
   critDamage: 0
   startingWeapon: {fileID: 11400000, guid: 1b2fcef8d30e8dd4682c7628e961d024, type: 2}
+  noWeapon: {fileID: 0}
   display: {fileID: 0}
+  baseRuneSlots: 8
+  runeSlots: []
+  unarmedAbilities:
+  - {fileID: 11400000, guid: 1c9811b08fa9a1b4aafb690b98d49c4f, type: 2}
+  - {fileID: 11400000, guid: 8e86743875baf7546ab6f899cbe527ca, type: 2}
+  - {fileID: 11400000, guid: 870a59b5f59bbed4b8be9e08eef61341, type: 2}
+  - {fileID: 11400000, guid: 0ee39c6549e1e854584d04cf630d279a, type: 2}
+  currentOnd: 0
+  oNdRegenRate: 15
+  maxOnd: 100

@@ -10,9 +10,11 @@ public class EndAndHealthScript : MonoBehaviour
 
 
     public Text playerHPText;
+    public Text playerOndText;
     public Text enemyHPText;
 
     public Text playerMaxHPText;
+    public Text playerMaxOndText;
     public Text enemyMaxHPText;
 
     public GameObject gameOverScreen;
@@ -30,6 +32,7 @@ public class EndAndHealthScript : MonoBehaviour
         battleWonScreen.SetActive(false);
         setMaxHero(wayfarer.getMaxHealth().ToString());
         playerHPText.text = wayfarer.getCurrentHealth().ToString();
+        playerOndText.text = wayfarer.getCurrentOnd().ToString();
         setMaxEnemy(slime.getMaxHealth().ToString());
         enemyHPText.text = slime.getCurrentHealth().ToString();
         Debug.Log(playerHPText);
@@ -77,9 +80,10 @@ public class EndAndHealthScript : MonoBehaviour
         //SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
-    public void setMaxHero(string HP)
+    public void setMaxHero(string HP, string Ond)
     {
         playerMaxHPText.text = HP;
+        playerMaxOndText.text = Ond;
     }
 
     public void setMaxEnemy(string HP)
