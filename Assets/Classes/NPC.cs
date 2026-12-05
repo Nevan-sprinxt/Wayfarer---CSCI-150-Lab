@@ -61,7 +61,7 @@ public class NPC : MonoBehaviour
     public void NPC_RandomWalk()
     {
         int walkNum = Random.Range(1,11);
-        Debug.Log("NPC Trying to MOVE");
+        //Debug.Log("NPC Trying to MOVE");
 
         if(walkNum >= 7)
         {
@@ -71,13 +71,13 @@ public class NPC : MonoBehaviour
             
             if(direction == 1)
             {
-                Debug.Log("NPC going up");
+                //Debug.Log("NPC going up");
                 spriteRenderer.sprite = upSprite;
                 StartCoroutine(Walk(Vector3.up, walkDistance));
             } 
             else if(direction == 2)
             {
-                Debug.Log("NPC going right");
+                //Debug.Log("NPC going right");
                 
                 if(rightSprite == null)
                 {
@@ -94,13 +94,13 @@ public class NPC : MonoBehaviour
             }
             else if(direction == 3)
             {
-                Debug.Log("NPC going down");
+                //Debug.Log("NPC going down");
                 spriteRenderer.sprite = downSprite;
                 StartCoroutine(Walk(Vector3.down, walkDistance));
             }
             else if(direction == 4)
             {
-                Debug.Log("NPC going left");
+                //Debug.Log("NPC going left");
                 
                 if(leftSprite == null)
                 {

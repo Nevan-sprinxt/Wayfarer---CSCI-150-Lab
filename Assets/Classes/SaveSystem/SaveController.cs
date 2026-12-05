@@ -1,12 +1,15 @@
 using UnityEngine;
 using System.IO;
 using UnityEngine.SceneManagement;
+using System.Collections.Generic;
 
 public class SaveController : MonoBehaviour
 {
     [SerializeField] private Player playerObject;
     [SerializeField] private SceneChangeScript sceneChanger;
+    
     [SerializeField] private GameObject saveText;
+    [SerializeField] private QuestManager questManager;
 
     private string saveFolder => Path.Combine(Application.persistentDataPath, "WayfarerSaves");
     private string SavePath => Path.Combine(saveFolder, "save.json");
@@ -26,7 +29,8 @@ public class SaveController : MonoBehaviour
         {
             playerHealth = defaultHealth,
             playerPosition = defaultPosition,
-            scene = defaultScene
+            scene = defaultScene,
+            activeQuest = new List<QuestProgress>() // Initialize the activeQuest list
         };
 
         string json = JsonUtility.ToJson(defaultData, true);
@@ -42,6 +46,7 @@ public class SaveController : MonoBehaviour
         data.playerHealth = playerObject.getCurrentHealth();
         data.playerPosition = playerObject.transform.position;
         data.scene = SceneManager.GetActiveScene().name;
+        data.activeQuest = questManager.activeQuest; // Capture the active quests from QuestManager
 
         return data;
     }
@@ -105,6 +110,8 @@ public class SaveController : MonoBehaviour
         }
 
         playerObject.setHealth(data.playerHealth);
+
+        questManager.activeQuest = data.activeQuest; // Restore the active quests to QuestManager
 
         // Load the scene, then restore the saved position
         sceneChanger.LoadSavedScene(data.scene, data.playerPosition);
