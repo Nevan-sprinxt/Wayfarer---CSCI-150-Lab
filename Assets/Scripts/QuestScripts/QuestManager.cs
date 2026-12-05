@@ -20,11 +20,28 @@ public class QuestManager : MonoBehaviour
 
         objective.currentAmount += amount;
 
+        if (quest.questData == null)
+        {
+            Debug.LogError($"Quest {quest.questID} has no QuestData assigned.");
+            return;
+        }
+
         QuestObjective questObj = System.Array.Find(quest.questData.objectives, q2 => q2.objectiveID == objective.objectiveID);
+
+        if(questObj == null)
+        {
+            Debug.Log("What");
+        }
 
         if(objective.currentAmount >= questObj.requiredAmount)
         {
+            
             objective.setObjCompleted();
+            Debug.Log("Objective completed");
+        }
+        else
+        {
+            Debug.Log("Objective not complete yet");
         }
 
         quest.isReadyToTurnIn = quest.objectives.TrueForAll(o => o.getObjCompleted());
@@ -55,6 +72,7 @@ public class QuestManager : MonoBehaviour
                 return;
 
             //If the quest is repeatable and already completed, reset the progress
+            existingQuest.questData = questData;
             existingQuest.isCompleted = false;
             existingQuest.isReadyToTurnIn = false;
 
