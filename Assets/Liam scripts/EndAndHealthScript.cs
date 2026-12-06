@@ -6,13 +6,15 @@ public class EndAndHealthScript : MonoBehaviour
 {
 
    public Player wayfarer;
-   public Slime slime; //Later can change this to enemy class to make it more general, but for now we will just use the slime as a placeholder
+   public Slime slime;
 
 
     public Text playerHPText;
+    public Text playerOndText;
     public Text enemyHPText;
 
     public Text playerMaxHPText;
+    public Text playerMaxOndText;
     public Text enemyMaxHPText;
 
     public GameObject gameOverScreen;
@@ -21,7 +23,6 @@ public class EndAndHealthScript : MonoBehaviour
 
     [SerializeField]
     private PauseInfoScript pauseInfoScript;//We will update the pause menu when we update the UI
-    
     public QuestManager questManager; // Reference to the QuestManager
 
     void Start()
@@ -32,8 +33,9 @@ public class EndAndHealthScript : MonoBehaviour
         wayfarer = Player.Instance;
         gameOverScreen.SetActive(false);
         battleWonScreen.SetActive(false);
-        setMaxHero(wayfarer.getMaxHealth().ToString());
+        setMaxHero(wayfarer.getMaxHealth().ToString(), wayfarer.GetMaxOnd().ToString());
         playerHPText.text = wayfarer.getCurrentHealth().ToString();
+        playerOndText.text = wayfarer.GetCurrentOnd().ToString();
         setMaxEnemy(slime.getMaxHealth().ToString());
         enemyHPText.text = slime.getCurrentHealth().ToString();
         Debug.Log(playerHPText);
@@ -81,9 +83,10 @@ public class EndAndHealthScript : MonoBehaviour
         //SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
-    public void setMaxHero(string HP)
+    public void setMaxHero(string HP, string Ond)
     {
         playerMaxHPText.text = HP;
+        playerMaxOndText.text = Ond;
     }
 
     public void setMaxEnemy(string HP)
@@ -103,5 +106,4 @@ public class EndAndHealthScript : MonoBehaviour
         questManager.UpdateAllQuest("DefSlime", 1); // Update the quest progress for defeating the slime
         Debug.Log("Battle won and objective should get updated");
     }
-
 }
