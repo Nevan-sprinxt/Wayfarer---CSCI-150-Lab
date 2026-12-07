@@ -395,7 +395,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1559953724674342244
 RectTransform:
   m_ObjectHideFlags: 0
@@ -718,8 +718,8 @@ MonoBehaviour:
     m_Alignment: 0
     m_AlignByGeometry: 0
     m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 0
+    m_HorizontalOverflow: 1
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: 'Rune stats '
 --- !u!1 &922528229594222743
@@ -2268,7 +2268,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2535251200684612594}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: PauseToRunesMenuScript, Assembly-CSharp
         m_MethodName: RuneOff
         m_Mode: 1
@@ -3173,7 +3173,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &837008332861353978
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3563,7 +3563,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7519193810502249411}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: PauseToEquipMenuScript, Assembly-CSharp
         m_MethodName: EquipOn
         m_Mode: 1
@@ -6127,7 +6127,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2535251200684612594}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: PauseToRunesMenuScript, Assembly-CSharp
         m_MethodName: RuneOn
         m_Mode: 1
@@ -7871,9 +7871,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1770165006775629337}
-        m_TargetAssemblyTypeName: PauseToEquipMenuScript, Assembly-CSharp
-        m_MethodName: EquipOn
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: PauseToQuestMenuScript, Assembly-CSharp
+        m_MethodName: QuestOn
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -8163,7 +8163,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1770165006775629337}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: PauseToEquipMenuScript, Assembly-CSharp
         m_MethodName: EquipOff
         m_Mode: 1
@@ -8952,7 +8952,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &8461510346327100447
 RectTransform:
   m_ObjectHideFlags: 0
@@ -9051,7 +9051,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 443946c15853d9147905faf9745266cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  wayfarer: {fileID: 0}
   questManager: {fileID: 0}
   questData: {fileID: 11400000, guid: 2338b502d0ecf48d9ad3c5d3033a86b8, type: 2}
   QuestName: {fileID: 4547129114005839545}
@@ -9235,7 +9234,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2271989225639547944
 RectTransform:
   m_ObjectHideFlags: 0
@@ -9446,7 +9445,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7519193810502249411}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: PauseToEquipMenuScript, Assembly-CSharp
         m_MethodName: EquipOff
         m_Mode: 1
