@@ -23,17 +23,17 @@ public class EndAndHealthScript : MonoBehaviour
 
     [SerializeField]
     private PauseInfoScript pauseInfoScript;//We will update the pause menu when we update the UI
-    public QuestManager questManager; // Reference to the QuestManager
 
     void Start()
     {
         //wayfarer = FindAnyObjectByType<Player>(); //Player.Instance;
 
-        questManager = FindAnyObjectByType<QuestManager>();
+        //questManager = FindAnyObjectByType<QuestManager>();
+
         wayfarer = Player.Instance;
         gameOverScreen.SetActive(false);
         battleWonScreen.SetActive(false);
-        setMaxHero(wayfarer.getMaxHealth().ToString(), wayfarer.GetMaxOnd().ToString());
+        setMaxHero(wayfarer.getMaxHealth().ToString(), wayfarer.GetOnd().ToString());
         playerHPText.text = wayfarer.getCurrentHealth().ToString();
         playerOndText.text = wayfarer.GetCurrentOnd().ToString();
         setMaxEnemy(slime.getMaxHealth().ToString());
@@ -102,8 +102,9 @@ public class EndAndHealthScript : MonoBehaviour
     public void battleWon()
     {
         battleWonScreen.SetActive(true);
+
         //Later make this more dynamic and also move it to update after enemy death not just when the battle is won, but for now this is fine
-        questManager.UpdateAllQuest("DefSlime", 1); // Update the quest progress for defeating the slime
+        //questManager.UpdateAllQuest("DefSlime", 1); // Update the quest progress for defeating the slime
         Debug.Log("Battle won and objective should get updated");
     }
 }
