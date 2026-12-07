@@ -420,8 +420,8 @@ public class BattleMenuManager : MonoBehaviour
             return;
         }
 
-        // 1-in-3 chance to escape (33% / 0.33)
-        bool escapeSuccess = UnityEngine.Random.value <= 0.33f;
+        // 1-in-5 chance to escape (20% / 0.2)
+        bool escapeSuccess = UnityEngine.Random.value <= 0.2f;
 
         if (escapeSuccess)
         {
