@@ -10,16 +10,20 @@ public class EndAndHealthScript : MonoBehaviour
 
 
     public Text playerHPText;
+    public Text playerOndText;
     public Text enemyHPText;
 
     public Text playerMaxHPText;
+    public Text playerMaxOndText;
     public Text enemyMaxHPText;
 
     public GameObject gameOverScreen;
     public GameObject battleWonScreen;
 
+
     [SerializeField]
     private PauseInfoScript pauseInfoScript;//We will update the pause menu when we update the UI
+    public QuestManager questManager; // Reference to the QuestManager
 
     void Start()
     {
@@ -27,6 +31,8 @@ public class EndAndHealthScript : MonoBehaviour
 
         /*
         //wayfarer = FindAnyObjectByType<Player>(); //Player.Instance;
+
+        //questManager = FindAnyObjectByType<QuestManager>();
 
         wayfarer = Player.Instance;
         if (wayfarer != null)
@@ -39,6 +45,7 @@ public class EndAndHealthScript : MonoBehaviour
         
         setMaxHero(wayfarer.getMaxHealth().ToString());
         playerHPText.text = wayfarer.getCurrentHealth().ToString();
+        playerOndText.text = wayfarer.GetCurrentOnd().ToString();
         setMaxEnemy(slime.getMaxHealth().ToString());
         enemyHPText.text = slime.getCurrentHealth().ToString();
         Debug.Log(playerHPText);
@@ -119,9 +126,10 @@ public class EndAndHealthScript : MonoBehaviour
         //SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
-    public void setMaxHero(string HP)
+    public void setMaxHero(string HP, string Ond)
     {
         playerMaxHPText.text = HP;
+        playerMaxOndText.text = Ond;
     }
 
     public void setMaxEnemy(string HP)
@@ -137,6 +145,10 @@ public class EndAndHealthScript : MonoBehaviour
     public void battleWon()
     {
         battleWonScreen.SetActive(true);
+
+        //Later make this more dynamic and also move it to update after enemy death not just when the battle is won, but for now this is fine
+        //questManager.UpdateAllQuest("DefSlime", 1); // Update the quest progress for defeating the slime
+        Debug.Log("Battle won and objective should get updated");
     }
 
     void Update()

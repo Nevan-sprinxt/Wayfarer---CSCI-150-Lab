@@ -4,6 +4,7 @@ using UnityEngine;
 public class Player : Entity
 {
     [SerializeField] private Weapon startingWeapon;
+    [SerializeField] public Weapon noWeapon;
     private Weapon equippedWeapon;
 
     public EndAndHealthScript display;
@@ -160,6 +161,13 @@ public class Player : Entity
         Debug.Log($"Player equipped weapon with {equippedAtk} attack power.");
     }
 
+    public void UnequipWeapon() // Placeholder equip/swap weapons during gameplay
+    {
+        equippedWeapon = noWeapon;
+        int equippedAtk = (equippedWeapon != null) ? equippedWeapon.getWeaponAttack() : 0;
+        Debug.Log($"Player equipped weapon with {equippedAtk} attack power.");
+    }
+
     public double GetAbilityStrength()
     {
         return CalculateStat(StatType.AbilityStrength, 1.00f);
@@ -187,6 +195,25 @@ public class Player : Entity
     }
 
     public float GetCurrentOnd() => currentOnd;
+
+    public float GetMaxOnd() => (float)GetOnd();
+
+    public void SetCurrentOnd(float value)
+    {
+        currentOnd = Mathf.Clamp(value, 0f, (float)GetOnd());
+    }
+    public void RestoreMaxOnd()
+    {
+        currentOnd = (float)GetMaxOnd();
+    }
+
+    public void ModifyCurrentOnd(float amount)
+    {
+        currentOnd = Mathf.Max(0f, maxOnd + amount);
+        currentOnd = Mathf.Clamp(currentOnd, 0f, maxOnd);
+    }
+
+
 
     public void ModifyOnd(float amount)
     {
