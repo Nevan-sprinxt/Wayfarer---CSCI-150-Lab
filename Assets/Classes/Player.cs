@@ -32,10 +32,28 @@ public class Player : Entity
         Debug.Log($"{name} recovered {oNdRegenRate} Ond. Current Ond: {currentOnd}/{maxOnd}");
     }
 
+    private void Start()
+    {
+        // If the player hasn't taken damage yet (still at base 600), bump them to their rune-boosted max
+        if (currentHealth == 600 && GetMaxHealth() > 600)
+        {
+            currentHealth = GetMaxHealth();
+        }
+    }
+
     private void Awake()
     {
         //maxHealth = GetMaxHealth();
-        maxHealth = 600;
+        //maxHealth = 600;
+
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+
+        maxHealth = GetMaxHealth();
 
         // Sustained Damage Check: Only initialize to max health if it hasn't been set yet
         if (currentHealth <= 0)
@@ -79,6 +97,12 @@ public class Player : Entity
         {
             runeSlots = new Rune[baseRuneSlots];
         }
+    }
+
+    public void ValidateHealthOnLoad()
+    {
+        int max = GetMaxHealth();
+        currentHealth = Mathf.Clamp(currentHealth, 0, max);
     }
 
     public Ability GetActiveAbility(int slotIndex)

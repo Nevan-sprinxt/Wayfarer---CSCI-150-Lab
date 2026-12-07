@@ -69,6 +69,9 @@ public class EndAndHealthScript : MonoBehaviour
         wayfarer = Player.Instance;
         wayfarer.display = this;
 
+        // Safely validate and clamp health via the Player class
+        wayfarer.ValidateHealthOnLoad();
+
         if (gameOverScreen != null) gameOverScreen.SetActive(false);
         if (battleWonScreen != null) battleWonScreen.SetActive(false);
 
@@ -108,12 +111,17 @@ public class EndAndHealthScript : MonoBehaviour
         if (wayfarer != null)
         {
             playerHPText.text = wayfarer.getCurrentHealth().ToString();
-            setMaxHero(wayfarer.GetMaxHealth().ToString());
+
+            // Make sure Max HP comes first, and Max Ond comes second
+            setMaxHero(wayfarer.GetMaxHealth().ToString(), wayfarer.GetMaxOnd().ToString());
+
+            playerOndText.text = wayfarer.GetCurrentOnd().ToString();
+            playerMaxOndText.text = wayfarer.GetMaxOnd().ToString();
+
             if (pauseInfoScript != null)
             {
                 pauseInfoScript.refresh();
-            }//Update the pause menu\]\]\]
-
+            }
         }
         if (slime != null)
         {
@@ -156,7 +164,12 @@ public class EndAndHealthScript : MonoBehaviour
         if (wayfarer != null)
         {
             playerHPText.text = wayfarer.getCurrentHealth().ToString();
-            setMaxHero(wayfarer.GetMaxHealth().ToString()); // Keeps the "Max: " prefix intact every frame!
+
+            // Ensure parameters match: (HP, Ond)
+            setMaxHero(wayfarer.GetMaxHealth().ToString(), wayfarer.GetMaxOnd().ToString());
+
+            playerOndText.text = wayfarer.GetCurrentOnd().ToString();
+            playerMaxOndText.text = wayfarer.GetMaxOnd().ToString();
         }
     }
 }
