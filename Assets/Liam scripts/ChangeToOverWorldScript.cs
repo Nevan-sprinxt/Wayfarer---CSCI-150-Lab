@@ -7,6 +7,18 @@ public class ChangeToOverWorldScript : MonoBehaviour
     string fromScene;
     public GameObject spawnpoint;
 
+    [SerializeField] private QuestManager questManager;//To complete the quest
+    
+    void Start()
+    {
+        questManager = FindAnyObjectByType<QuestManager>();
+        if (questManager == null)
+        {
+            Debug.LogError("QuestManager not found in the scene. Please ensure there is a QuestManager in the scene.");
+            return;
+        }
+    }
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
         //Put name of scene you want to switch to here and make sure
@@ -28,6 +40,7 @@ public class ChangeToOverWorldScript : MonoBehaviour
     public void FromBattle()
     {
         change = FindFirstObjectByType<SceneChangeScript>();
+        questManager.UpdateObjective("100", "DefSlime", 1);
         change.ChangeSceneByName("OverworldProto");
     }
 }

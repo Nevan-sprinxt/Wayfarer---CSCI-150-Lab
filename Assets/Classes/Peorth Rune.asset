@@ -15,7 +15,7 @@ MonoBehaviour:
   runeName: Peorth Rune
   isAbilityRune: 0
   statAffected1: 4
-  statChangePercent1: 200
+  statChangePercent1: 2
   statAffected2: 0
   statChangePercent2: 0
   strain: 5
