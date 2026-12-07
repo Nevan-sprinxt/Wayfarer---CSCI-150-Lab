@@ -23,18 +23,56 @@ public class EndAndHealthScript : MonoBehaviour
 
     void Start()
     {
+        StartCoroutine(InitializeUIAsync());
+
+        /*
         //wayfarer = FindAnyObjectByType<Player>(); //Player.Instance;
 
         wayfarer = Player.Instance;
+        if (wayfarer != null)
+        {
+            wayfarer.display = this; // Links the persistent Player to this combat scene's UI
+        }
         gameOverScreen.SetActive(false);
         battleWonScreen.SetActive(false);
+        UpdateUI();
+        
         setMaxHero(wayfarer.getMaxHealth().ToString());
         playerHPText.text = wayfarer.getCurrentHealth().ToString();
         setMaxEnemy(slime.getMaxHealth().ToString());
         enemyHPText.text = slime.getCurrentHealth().ToString();
         Debug.Log(playerHPText);
+        
+        if (slime != null)
+        {
+            setMaxEnemy(slime.getMaxHealth().ToString());
+            enemyHPText.text = slime.getCurrentHealth().ToString();
+        }
+        */
     }
 
+    private System.Collections.IEnumerator InitializeUIAsync()
+    {
+        // Wait until Player.Instance is fully initialized in the scene
+        while (Player.Instance == null)
+        {
+            yield return null;
+        }
+
+        wayfarer = Player.Instance;
+        wayfarer.display = this;
+
+        if (gameOverScreen != null) gameOverScreen.SetActive(false);
+        if (battleWonScreen != null) battleWonScreen.SetActive(false);
+
+        UpdateUI();
+
+        if (slime != null)
+        {
+            setMaxEnemy(slime.getMaxHealth().ToString());
+            enemyHPText.text = slime.getCurrentHealth().ToString();
+        }
+    }
 
     [ContextMenu("Lower HP")]//Allows you to test without game events
     public void alterHPText()//Placeholder, should take values from dmg calc in the future
@@ -63,7 +101,11 @@ public class EndAndHealthScript : MonoBehaviour
         if (wayfarer != null)
         {
             playerHPText.text = wayfarer.getCurrentHealth().ToString();
-            pauseInfoScript.refresh();//Update the pause menu\]\]\]
+            setMaxHero(wayfarer.GetMaxHealth().ToString());
+            if (pauseInfoScript != null)
+            {
+                pauseInfoScript.refresh();
+            }//Update the pause menu\]\]\]
 
         }
         if (slime != null)
@@ -95,5 +137,14 @@ public class EndAndHealthScript : MonoBehaviour
     public void battleWon()
     {
         battleWonScreen.SetActive(true);
+    }
+
+    void Update()
+    {
+        if (wayfarer != null)
+        {
+            playerHPText.text = wayfarer.getCurrentHealth().ToString();
+            setMaxHero(wayfarer.GetMaxHealth().ToString()); // Keeps the "Max: " prefix intact every frame!
+        }
     }
 }

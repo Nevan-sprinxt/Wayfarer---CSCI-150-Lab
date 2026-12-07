@@ -33,18 +33,19 @@ public class Player : Entity
 
     private void Awake()
     {
-            maxHealth = 600;
+        //maxHealth = GetMaxHealth();
+        maxHealth = 600;
 
-            // Sustained Damage Check: Only initialize to max health if it hasn't been set yet
-            if (currentHealth <= 0)
+        // Sustained Damage Check: Only initialize to max health if it hasn't been set yet
+        if (currentHealth <= 0)
             {
                 currentHealth = maxHealth;
             }
 
-            attack = 0;
-            defense = 150;
-            critRate = 0;
-            critDamage = 0;
+        attack = 0;
+        defense = 150;
+        critRate = 0;
+        critDamage = 0;
 
         abilityStrength =   1.00;
         abilityEfficiency = 1.00;
@@ -121,6 +122,11 @@ public class Player : Entity
         return Mathf.RoundToInt(CalculateStat(StatType.MaxHealth, 600f));
     }
 
+    public override int getMaxHealth()
+    {
+        return GetMaxHealth();
+    }
+
     public override int getAttack()
     {
         // If a weapon is equipped, attack matches the weapon's attack power. Bare hands = 0.
@@ -137,12 +143,14 @@ public class Player : Entity
     public override double getCritRate()
     {
         // Crit stats are unique to the weapon being wielded
-        return (equippedWeapon != null) ? equippedWeapon.getWeaponCritRate() : 0.0;
+        double baseCrit = (equippedWeapon != null) ? equippedWeapon.getWeaponCritRate() : 0.0;
+        return CalculateStat(StatType.CritRate, (float)baseCrit);
     }
 
     public override double getCritDamage()
     {
-        return (equippedWeapon != null) ? equippedWeapon.getWeaponCritDamage() : 0.0;
+        double baseCritDmg = (equippedWeapon != null) ? equippedWeapon.getWeaponCritDamage() : 0.0;
+        return CalculateStat(StatType.CritDamage, (float)baseCritDmg);
     }
 
     public void EquipWeapon(Weapon newWeapon) // Placeholder equip/swap weapons during gameplay
@@ -224,18 +232,16 @@ public class Player : Entity
     {
         float totalModBonus = 0f;
 
-        // Loop through the fixed player rune slots array
         foreach (Rune rune in runeSlots)
         {
             if (rune == null) continue;
 
-            // Check and accumulate percentage bonus from Slot 1
+            // Add the decimal value directly (e.g., 0.9 for 90%)
             if (rune.StatAffected1 == targetStat)
             {
                 totalModBonus += (float)rune.StatChangePercent1;
             }
 
-            // Check and accumulate percentage bonus from Slot 2
             if (rune.StatAffected2 == targetStat)
             {
                 totalModBonus += (float)rune.StatChangePercent2;
@@ -253,7 +259,24 @@ public class Player : Entity
     {
         if (newRune == null || slotIndex < 0 || slotIndex >= runeSlots.Length) return false;
 
+        int oldMaxHealth = GetMaxHealth();
+
         runeSlots[slotIndex] = newRune;
+
+        maxHealth = GetMaxHealth();
+        int healthDifference = maxHealth - oldMaxHealth;
+        if (healthDifference > 0)
+        {
+            currentHealth += healthDifference;
+        }
+        currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
+
+        Debug.Log($"Rune equipped at slot {slotIndex}. New Max Health: {maxHealth}");
+        if (display != null)
+        {
+            display.UpdateUI();
+        }
+
         return true;
     }
 
@@ -262,6 +285,15 @@ public class Player : Entity
         if (slotIndex >= 0 && slotIndex < runeSlots.Length)
         {
             runeSlots[slotIndex] = null;
+
+            maxHealth = GetMaxHealth();
+            currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
+
+            Debug.Log($"Rune unequipped from slot {slotIndex}. New Max Health: {maxHealth}");
+            if (display != null)
+            {
+                display.UpdateUI();
+            }
         }
     }
 
