@@ -86,7 +86,7 @@ public abstract class Entity : MonoBehaviour
         return currentHealth;
     }
 
-    public virtual int getMaxHealth()
+    public int getMaxHealth()
     {
         return maxHealth;
     }
