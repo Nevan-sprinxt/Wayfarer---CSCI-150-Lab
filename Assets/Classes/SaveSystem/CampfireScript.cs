@@ -3,9 +3,11 @@ using UnityEngine;
 public class CampfireScript : MonoBehaviour
 {
     [SerializeField] private SaveController saveController;
+    Player player;
     private void Start()
     {
         saveController = FindAnyObjectByType<SaveController>();
+        player = Player.Instance;
     }
 
     private bool playerInRange;
@@ -14,6 +16,8 @@ public class CampfireScript : MonoBehaviour
     {
         if (playerInRange && Input.GetKeyDown(KeyCode.E))
         {
+            player.setHealth(player.getMaxHealth());
+            player.RestoreMaxOnd();
             saveController.SaveGame();
             //Debug.Log("Saved at campfire!");
         }
