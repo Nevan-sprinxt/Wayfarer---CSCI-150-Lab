@@ -7,6 +7,8 @@ public class SaveController : MonoBehaviour
 {
     [SerializeField] private Player playerObject;
     [SerializeField] private SceneChangeScript sceneChanger;
+    
+    [SerializeField] private GameObject saveText;
     [SerializeField] private QuestManager questManager;
 
     private string saveFolder => Path.Combine(Application.persistentDataPath, "WayfarerSaves");
@@ -52,6 +54,7 @@ public class SaveController : MonoBehaviour
 
     public void SaveGame()
     {
+        saveText.SetActive(true);
         Directory.CreateDirectory(saveFolder);
 
         SaveData data = CapturePlayerData();
@@ -61,6 +64,9 @@ public class SaveController : MonoBehaviour
 
         string json = JsonUtility.ToJson(data, true);
         File.WriteAllText(SavePath, json);
+
+        Invoke(nameof(WasteTime), 3f); // Calls DelayedAction after 3 seconds
+        saveText.SetActive(false);
 
         Debug.Log("Saved to: " + SavePath);
     }
@@ -119,5 +125,10 @@ public class SaveController : MonoBehaviour
         File.Copy(DefaultPath, SavePath, true);
 
         LoadGame();
+    }
+
+    void WasteTime()
+    {
+        Debug.Log("Executed save!");
     }
 }

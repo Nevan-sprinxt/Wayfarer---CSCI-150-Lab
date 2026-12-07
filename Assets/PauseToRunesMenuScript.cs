@@ -2,12 +2,10 @@ using UnityEngine;
 
 public class PauseToRunesMenuScript : MonoBehaviour
 {
-   
     public GameObject pauseWords;
     public GameObject menuSelect;
     public GameObject runeWords;
     public GameObject runeMenus;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     public void RuneOn()
     {

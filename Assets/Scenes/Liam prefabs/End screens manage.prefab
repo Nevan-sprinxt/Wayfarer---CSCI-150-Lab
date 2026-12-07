@@ -44,11 +44,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0ec58457cc47042af487cb3f640e84, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  playerHP: 100
-  enemyHP: 50
+  wayfarer: {fileID: 0}
+  slime: {fileID: 0}
   playerHPText: {fileID: 0}
+  playerOndText: {fileID: 0}
   enemyHPText: {fileID: 0}
   playerMaxHPText: {fileID: 0}
+  playerMaxOndText: {fileID: 0}
   enemyMaxHPText: {fileID: 0}
   gameOverScreen: {fileID: 0}
   battleWonScreen: {fileID: 0}
+  pauseInfoScript: {fileID: 0}
+  questManager: {fileID: 0}

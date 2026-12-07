@@ -4,6 +4,7 @@ using UnityEngine;
 public class Player : Entity
 {
     [SerializeField] private Weapon startingWeapon;
+    [SerializeField] public Weapon noWeapon;
     private Weapon equippedWeapon;
 
     public EndAndHealthScript display;
@@ -148,6 +149,13 @@ public class Player : Entity
     public void EquipWeapon(Weapon newWeapon) // Placeholder equip/swap weapons during gameplay
     {
         equippedWeapon = newWeapon;
+        int equippedAtk = (equippedWeapon != null) ? equippedWeapon.getWeaponAttack() : 0;
+        Debug.Log($"Player equipped weapon with {equippedAtk} attack power.");
+    }
+
+    public void UnequipWeapon() // Placeholder equip/swap weapons during gameplay
+    {
+        equippedWeapon = noWeapon;
         int equippedAtk = (equippedWeapon != null) ? equippedWeapon.getWeaponAttack() : 0;
         Debug.Log($"Player equipped weapon with {equippedAtk} attack power.");
     }
