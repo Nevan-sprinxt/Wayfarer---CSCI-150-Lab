@@ -6,7 +6,6 @@ public class EndAndHealthScript : MonoBehaviour
 {
 
    public Player wayfarer;
-   public Slime slime;
 
 
     public Text playerHPText;
@@ -23,6 +22,7 @@ public class EndAndHealthScript : MonoBehaviour
 
     [SerializeField]
     private PauseInfoScript pauseInfoScript;//We will update the pause menu when we update the UI
+    public QuestManager questManager; // Reference to the QuestManager
 
     void Start()
     {
