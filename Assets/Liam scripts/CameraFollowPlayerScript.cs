@@ -16,16 +16,34 @@ public class CameraFollowPlayerScript : MonoBehaviour
     float bottomLimit;
     [SerializeField]
     float topLimit;
+
+    //Limits for teleporting
+    [SerializeField]
+    float leftTeleLimit;
+    [SerializeField]
+    float rightTeleLimit;
+    [SerializeField]
+    float bottomTeleLimit;
+    [SerializeField]
+    float topTeleLimit;
+
+    [SerializeField]
+    Vector3 TelePoint;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+       target = Player.Instance.transform;
     }
 
     // Update is called once per frame
 
     void Update()
     {
+        if ((target.position.x< leftTeleLimit || target.position.x > rightTeleLimit) || (target.position.y< bottomTeleLimit || target.position.y > topTeleLimit))
+        {
+            target.position = TelePoint;
+                //new Vector3((leftLimit + rightLimit) / 2,(topLimit + bottomLimit) / 2, 0);
+        }
     if (target != null)
          {
              // Calculate desired position
