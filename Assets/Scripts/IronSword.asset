@@ -19,12 +19,12 @@ MonoBehaviour:
   weaponCritRate: 0.25
   weaponCritDamage: 2
   maxStrain: 60
+  baseRuneSlots: 8
   runeSlots:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: 4b3f750de5c7b834d9bdebcdc0d333c6, type: 2}
+  weaponMemoryLore: 
+  weaponAbilities:
+  - {fileID: 11400000, guid: 1c9811b08fa9a1b4aafb690b98d49c4f, type: 2}
+  - {fileID: 11400000, guid: 8e86743875baf7546ab6f899cbe527ca, type: 2}
+  - {fileID: 11400000, guid: 870a59b5f59bbed4b8be9e08eef61341, type: 2}
+  - {fileID: 11400000, guid: 0ee39c6549e1e854584d04cf630d279a, type: 2}

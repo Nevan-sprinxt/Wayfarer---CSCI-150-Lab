@@ -10,26 +10,33 @@ public class EndAndHealthScript : MonoBehaviour
 
 
     public Text playerHPText;
+    public Text playerOndText;
     public Text enemyHPText;
 
     public Text playerMaxHPText;
+    public Text playerMaxOndText;
     public Text enemyMaxHPText;
 
     public GameObject gameOverScreen;
     public GameObject battleWonScreen;
 
+
     [SerializeField]
     private PauseInfoScript pauseInfoScript;//We will update the pause menu when we update the UI
+    public QuestManager questManager; // Reference to the QuestManager
 
     void Start()
     {
         //wayfarer = FindAnyObjectByType<Player>(); //Player.Instance;
 
+        //questManager = FindAnyObjectByType<QuestManager>();
+
         wayfarer = Player.Instance;
         gameOverScreen.SetActive(false);
         battleWonScreen.SetActive(false);
-        setMaxHero(wayfarer.getMaxHealth().ToString());
+        setMaxHero(wayfarer.getMaxHealth().ToString(), wayfarer.GetOnd().ToString());
         playerHPText.text = wayfarer.getCurrentHealth().ToString();
+        playerOndText.text = wayfarer.GetCurrentOnd().ToString();
         setMaxEnemy(slime.getMaxHealth().ToString());
         enemyHPText.text = slime.getCurrentHealth().ToString();
         Debug.Log(playerHPText);
@@ -63,7 +70,7 @@ public class EndAndHealthScript : MonoBehaviour
         if (wayfarer != null)
         {
             playerHPText.text = wayfarer.getCurrentHealth().ToString();
-            pauseInfoScript.refresh();//Update the pause menu
+            pauseInfoScript.refresh();//Update the pause menu\]\]\]
 
         }
         if (slime != null)
@@ -77,9 +84,10 @@ public class EndAndHealthScript : MonoBehaviour
         //SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
-    public void setMaxHero(string HP)
+    public void setMaxHero(string HP, string Ond)
     {
         playerMaxHPText.text = HP;
+        playerMaxOndText.text = Ond;
     }
 
     public void setMaxEnemy(string HP)
@@ -95,5 +103,9 @@ public class EndAndHealthScript : MonoBehaviour
     public void battleWon()
     {
         battleWonScreen.SetActive(true);
+
+        //Later make this more dynamic and also move it to update after enemy death not just when the battle is won, but for now this is fine
+        //questManager.UpdateAllQuest("DefSlime", 1); // Update the quest progress for defeating the slime
+        Debug.Log("Battle won and objective should get updated");
     }
 }
