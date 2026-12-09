@@ -1613,7 +1613,7 @@ MonoBehaviour:
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: Hold weapon
 --- !u!1 &1701089550546138874
@@ -2268,7 +2268,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 2535251200684612594}
         m_TargetAssemblyTypeName: PauseToRunesMenuScript, Assembly-CSharp
         m_MethodName: RuneOff
         m_Mode: 1
@@ -3563,7 +3563,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 7519193810502249411}
         m_TargetAssemblyTypeName: PauseToEquipMenuScript, Assembly-CSharp
         m_MethodName: EquipOn
         m_Mode: 1
@@ -4180,7 +4180,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &7509403983322845976
 Transform:
   m_ObjectHideFlags: 0
@@ -6127,7 +6127,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 2535251200684612594}
         m_TargetAssemblyTypeName: PauseToRunesMenuScript, Assembly-CSharp
         m_MethodName: RuneOn
         m_Mode: 1
@@ -7871,9 +7871,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: PauseToQuestMenuScript, Assembly-CSharp
-        m_MethodName: QuestOn
+      - m_Target: {fileID: 1770165006775629337}
+        m_TargetAssemblyTypeName: PauseToEquipMenuScript, Assembly-CSharp
+        m_MethodName: EquipOn
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -8163,7 +8163,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1770165006775629337}
         m_TargetAssemblyTypeName: PauseToEquipMenuScript, Assembly-CSharp
         m_MethodName: EquipOff
         m_Mode: 1
@@ -9445,7 +9445,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 7519193810502249411}
         m_TargetAssemblyTypeName: PauseToEquipMenuScript, Assembly-CSharp
         m_MethodName: EquipOff
         m_Mode: 1
