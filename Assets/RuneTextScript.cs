@@ -28,17 +28,17 @@ public class RuneTextScript : MonoBehaviour
 
         //Weapon 1 text
         Rune1Text.text = Rune1.RuneName;
-        Stat11.text = Rune1.StatAffected1.ToString()+ ": +" + (Rune1.StatChangePercent1 * 100f).ToString() +"%";
+        Stat11.text = Rune1.StatAffected1.ToString()+ ": " +Rune1.StatChangePercent1.ToString()+"%";
         //Change11.text = Rune1.StatChangePercent1.ToString();
-        Stat12.text = Rune1.StatAffected2.ToString() + ": +" + (Rune1.StatChangePercent2 * 100f).ToString() + "%";
+        Stat12.text = Rune1.StatAffected2.ToString() + ": " + Rune1.StatChangePercent2.ToString() + "%";
         //Change12.text = Rune1.StatChangePercent2.ToString();
         Strain1.text = Rune1.Strain.ToString();
 
         ////Weapon 2 text
         Rune2Text.text = Rune2.RuneName;
-        Stat21.text = Rune2.StatAffected1.ToString() + ": +" + (Rune2.StatChangePercent1 * 100f).ToString() + "%";
+        Stat21.text = Rune2.StatAffected1.ToString() + ": " + Rune2.StatChangePercent1.ToString() + "%";
         //Change21.text = Rune2.StatChangePercent1.ToString();
-        Stat22.text = Rune2.StatAffected2.ToString() + ": +" + (Rune2.StatChangePercent2 * 100f).ToString() + "%";
+        Stat22.text = Rune2.StatAffected2.ToString() + ": " + Rune2.StatChangePercent2.ToString() + "%";
         //Change22.text = Rune2.StatChangePercent2.ToString();
         Strain2.text = Rune2.Strain.ToString();
     }

@@ -15,7 +15,7 @@ MonoBehaviour:
   runeName: Uraz Rune
   isAbilityRune: 1
   statAffected1: 3
-  statChangePercent1: 0.9
+  statChangePercent1: 90
   statAffected2: 0
   statChangePercent2: 0
   strain: 5

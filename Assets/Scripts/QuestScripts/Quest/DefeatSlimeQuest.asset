@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestData
   questID: 100
   questTitle: Slime Destroyer
-  questDescription: i dont know
+  questDescription: Destroy that silly slime that's eating all the flowers!
   isRepeatable: 1
   objectives:
   - objectiveID: DefSlime
